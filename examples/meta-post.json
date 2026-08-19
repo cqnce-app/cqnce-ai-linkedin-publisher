@@ -1,0 +1,9 @@
+{
+  "title": "Meta-post: how this demo works",
+  "brief": "Announce this project: an AI drafts a LinkedIn post, but it cannot publish it until a human approves it through cQnce. Explain the pattern in one paragraph and invite people to check out the repo.",
+  "text": "This post was written by AI. Publishing it required a verified human decision.\n\nHere's the pattern: an AI agent proposes a LinkedIn post. The draft is frozen — its exact text, link and media are hashed. That hash goes to cQnce as an authorization request. A human reviews the EXACT content (not a summary of it) and approves or rejects it with a biometric, signed decision. Only after that — and only if the content still matches the hash that was approved — does the publisher touch LinkedIn's API.\n\nAI proposes. Humans authorize. Software executes.\n\nThe reference implementation is open source: cqnce-ai-linkedin-publisher. It runs fully mocked with zero API keys, or wired to a real cQnce project and a real LinkedIn app.",
+  "firstComment": "Curious how this pattern applies beyond LinkedIn? It works for any AI agent -> irreversible action boundary: payments, deployments, database changes, sending email. Ask below.",
+  "externalUrl": "https://github.com/cqnce-app/cqnce-ai-linkedin-publisher",
+  "mediaUrl": null,
+  "linkedinAccountId": "demo-account"
+}

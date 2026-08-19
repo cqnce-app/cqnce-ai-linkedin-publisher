@@ -1,0 +1,9 @@
+process.env.DATABASE_URL = ':memory:';
+process.env.NODE_ENV = 'test';
+process.env.AI_MODE = 'mock';
+process.env.CQNCE_MODE = 'mock';
+process.env.LINKEDIN_MODE = 'mock';
+process.env.APP_SECRET = 'test-app-secret-not-for-production-use';
+process.env.BASE_URL = 'http://localhost:3000';
+process.env.CQNCE_APPROVAL_TIMEOUT_MS = '900000';
+process.env.LINKEDIN_ACCOUNT_ID = 'test-account';
