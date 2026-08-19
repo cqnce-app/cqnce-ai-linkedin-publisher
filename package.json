@@ -40,7 +40,7 @@
     "@types/better-sqlite3": "^7.6.12",
     "@types/node": "^22.10.7",
     "drizzle-kit": "^0.31.10",
-    "eslint": "^9.18.0",
+    "eslint": "^10.8.1",
     "@typescript-eslint/eslint-plugin": "^8.20.0",
     "@typescript-eslint/parser": "^8.20.0",
     "prettier": "^3.4.2",
