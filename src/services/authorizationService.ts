@@ -1,16 +1,17 @@
-import { randomUUID, createHash } from 'node:crypto';
-import { eq, desc, and } from 'drizzle-orm';
-import { db } from '../db/client.js';
-import { authorizations, drafts, webhookDeliveries } from '../db/schema.js';
-import { env } from '../config/env.js';
-import { assertTransition } from '../domain/stateMachine.js';
-import { computeContentHash, shortHash } from '../domain/contentHash.js';
-import { NotFoundError, ValidationError } from '../domain/errors.js';
 import type { Authorization, AuthorizationStatus, MediaType } from '../domain/types.js';
-import { recordAuditEvent } from './auditService.js';
-import { getDraftOrThrow } from './draftService.js';
-import type { CqnceGateway } from '../cqnce/gateway.js';
+import { NotFoundError, ValidationError } from '../domain/errors.js';
+import { and, desc, eq } from 'drizzle-orm';
+import { authorizations, drafts, webhookDeliveries } from '../db/schema.js';
+import { computeContentHash, shortHash } from '../domain/contentHash.js';
+import { createHash, randomUUID } from 'node:crypto';
+
 import { CallbackVerifier } from '@cqnce/sdk';
+import type { CqnceGateway } from '../cqnce/gateway.js';
+import { assertTransition } from '../domain/stateMachine.js';
+import { db } from '../db/client.js';
+import { env } from '../config/env.js';
+import { getDraftOrThrow } from './draftService.js';
+import { recordAuditEvent } from './auditService.js';
 
 function rowToAuthorization(row: typeof authorizations.$inferSelect): Authorization {
   return {
@@ -98,11 +99,6 @@ export class CqnceAuthorizationService {
       firstComment: draft.firstComment,
       link: draft.externalUrl,
       media: draft.mediaUrl ? { type: draft.mediaType, url: draft.mediaUrl } : null,
-      contentHash: draft.contentHash,
-      contentHashPreview: hashPreview,
-      draftId: draft.id,
-      requestedAt: now.toISOString(),
-      expiresAt,
       summary:
         `Action:\nPublish LinkedIn post\n\n` +
         `Account:\n${draft.linkedinAccountId}\n\n` +
@@ -121,8 +117,15 @@ export class CqnceAuthorizationService {
 
     const submitted = await this.gateway.submitRequest({
       payload,
-      metadata: { draftId: draft.id, contentHash: draft.contentHash, source: 'cqnce-ai-linkedin-publisher' },
-      callbackUrl: `${env.BASE_URL}/webhooks/cqnce`,
+      metadata: {
+        draftId: draft.id,
+        contentHash: draft.contentHash,
+        contentHashPreview: hashPreview,
+        requestedAt: now.toISOString(),
+        expiresAt,
+        source: 'cqnce-ai-linkedin-publisher',
+      },
+      //callbackUrl: `${env.BASE_URL}/webhooks/cqnce`,
     });
 
     const authorizationId = randomUUID();
